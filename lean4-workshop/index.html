@@ -104,6 +104,7 @@ main { min-width: 0; padding-bottom: 80px; }
 .code { position: relative; margin: 14px 0 18px; border: 1px solid #dfe3ea; border-radius: 12px; background: #fafbfd; overflow: hidden; }
 .code-head { padding: 7px 14px; font-family: var(--mono); font-size: .78rem; color: var(--muted); border-bottom: 1px solid #e6e9ef; background: #f3f5f9; }
 .code pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-size: .9rem; line-height: 1.6; }
+.code:not(:has(.code-head)) pre { padding-top: 38px; }
 .code.shell { background: #14171d; border-color: #14171d; }
 .code.shell pre { color: #e6e9ef; }
 .code.shell .code-head { background: #1e222b; color: #9aa3b2; border-bottom-color: #2a2f3a; }
@@ -194,6 +195,28 @@ footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: cent
 .nd-sub { margin: 14px 0 2px; font-size: .74rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .nd-status { display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; background: var(--soft); border: 1px solid var(--line); }
 @media (max-width: 900px) { .bp { grid-template-columns: 1fr; } .bp-panel { border-left: 0; border-top: 1px solid #dfe3ea; } }
+
+/* tactic ladder */
+.ladder { list-style: none; padding: 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ladder a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-2); font-size: .86rem; }
+.ladder a:hover { border-color: #b9c6f2; text-decoration: none; }
+.ladder a span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .76rem; }
+.ladder a code { background: none; border: 0; padding: 0; }
+.step { margin: 26px 0; padding: 20px 22px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+.step-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.step-head h3 { margin: 0; font-size: 1.3rem; }
+.step-n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
+.uses { font-size: .82rem; color: var(--muted); }
+.uses code { font-size: .8rem; }
+.uses.new { color: var(--accent); font-weight: 600; }
+.idea { margin: 10px 0 6px; font-size: 1.04rem; color: var(--ink-2); }
+.ba { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center; margin: 12px 0; }
+.ib { border: 1px solid #dfe3ea; border-radius: 10px; padding: 8px 14px 10px; font-family: var(--mono); font-size: .88rem; background: #fff; min-height: 64px; }
+.ib-h { font: 600 .7rem var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ib-goal .t { color: #1d3fb8; font-weight: 600; margin-right: 6px; }
+.ba-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--accent); font-weight: 700; }
+.ba-arrow code { background: #f0f3ff; border-color: #d5def9; color: #3b1f8f; font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ba { grid-template-columns: 1fr; } .ba-arrow { flex-direction: row; } }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .toc { display: none; }
@@ -229,7 +252,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: cent
 </div></section>
 
 <div class="layout">
-  <nav class="toc" aria-label="On this page"><ol><li><a href="#overview">Plan</a></li><li><a href="#why">Why Lean?</a></li><li><a href="#install">Installation</a></li><li><a href="#first-file">First file</a></li><li><a href="#infoview">Infoview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#tactics">Tactics</a></li><li><a href="#lvl1" class=sub>Logic</a></li><li><a href="#lvl2" class=sub>Rewriting</a></li><li><a href="#lvl3" class=sub>Automation</a></li><li><a href="#lvl4" class=sub>Structure</a></li><li><a href="#examples">Real mathematics</a></li><li><a href="#definitions">Definitions</a></li><li><a href="#def-analysis" class=sub>Analysis</a></li><li><a href="#def-calculus" class=sub>Calculus</a></li><li><a href="#def-algebra" class=sub>Algebra</a></li><li><a href="#def-nt" class=sub>Number theory</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#blueprint">Blueprints</a></li><li><a href="#fta" class=sub>FTA blueprint</a></li><li><a href="#ai" class=sub>AI agents</a></li><li><a href="#cheatsheet">Cheat sheet</a></li><li><a href="#next">Next steps</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><ol><li><a href="#overview">Plan</a></li><li><a href="#why">Why Lean?</a></li><li><a href="#install">Installation</a></li><li><a href="#first-file">First file</a></li><li><a href="#infoview">Infoview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#tactics">Tactics</a></li><li><a href="#t-rfl" class=sub>rfl, ring, intro</a></li><li><a href="#t-exact" class=sub>exact, apply, rw</a></li><li><a href="#t-auto" class=sub>automation</a></li><li><a href="#t-constructor" class=sub>constructor, use, obtain</a></li><li><a href="#t-or" class=sub>or, have, induction</a></li><li><a href="#t-final" class=sub>challenges</a></li><li><a href="#examples">Real mathematics</a></li><li><a href="#definitions">Definitions</a></li><li><a href="#def-analysis" class=sub>Analysis</a></li><li><a href="#def-calculus" class=sub>Calculus</a></li><li><a href="#def-algebra" class=sub>Algebra</a></li><li><a href="#def-nt" class=sub>Number theory</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#blueprint">Blueprints</a></li><li><a href="#fta" class=sub>FTA blueprint</a></li><li><a href="#ai" class=sub>AI agents</a></li><li><a href="#cheatsheet">Cheat sheet</a></li><li><a href="#next">Next steps</a></li></ol></nav>
   <main>
 <section class="sec" id="overview"><p class="kicker">Plan</p><h2>Today&rsquo;s plan</h2>
 <p class="lead">A hands-on introduction: by the end you will have Lean and Mathlib running on your own laptop, know how to read the Infoview, and have proved your first theorems with about twenty tactics.</p>
@@ -238,7 +261,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: cent
   <li><span class="t">15 min</span><a href="#install">Installation check</a> Git, VS Code, Lean, Mathlib (or the browser)</li>
   <li><span class="t">10 min</span><a href="#first-file">First file</a> and <a href="#infoview">the Infoview</a></li>
   <li><span class="t">10 min</span><a href="#anatomy">Anatomy of a theorem</a> <code>def</code>, <code>theorem</code>, <code>lemma</code>, <code>example</code></li>
-  <li><span class="t">40 min</span><a href="#tactics">Tactics</a> in four levels: logic, rewriting, automation, structure</li>
+  <li><span class="t">40 min</span><a href="#tactics">Tactics, step by step</a>: a ladder from <code>rfl</code> to <code>induction</code></li>
   <li><span class="t">10 min</span><a href="#examples">Real mathematics</a> induction, primes, &radic;2, limits</li>
   <li><span class="t">15 min</span><a href="#definitions">Translating definitions</a> analysis, calculus, algebra, number theory</li>
   <li><span class="t">20 min</span><a href="#exercises">Exercises</a> fill in the <code>sorry</code>s</li>
@@ -415,10 +438,60 @@ theorem isEven_add {m n : ℕ} (hm : IsEven m) (hn : IsEven n) :
   sorry   -- `sorry` = "proof to be written"; Lean accepts it with a warning</code></pre></div>
 <p class="muted small">Naming in Mathlib: theorems in <code>snake_case</code> describing the statement (<code>add_comm</code>, <code>mul_pos</code>); definitions of types and properties in <code>UpperCamelCase</code> (<code>IsEven</code>); hypotheses <code>h</code>, <code>hx</code>, <code>h₁</code> (type <code>h\1</code>).</p>
 </section>
-<section class="sec" id="tactics"><p class="kicker">The core of the workshop</p><h2>Tactics</h2>
-<p class="lead">A tactic is a command that changes the goal. The whole game: look at the Infoview, find the matching row, apply the tactic, repeat until <strong>No goals</strong>.</p>
-<h3 id="lvl1"><span class="lvl">Level 1</span> Logic</h3>
-<table class="tbl tac"><thead><tr><th>If you see&hellip;</th><th>Tactic</th><th>What it does</th></tr></thead><tbody><tr><td>goal <code>P &rarr; Q</code> or <code>&forall; x, &hellip;</code></td><td><code>intro h</code></td><td>moves <code>P</code> into the hypotheses as <code>h</code> (or introduces <code>x</code>)</td></tr><tr><td>a hypothesis is exactly the goal</td><td><code>exact h</code></td><td>closes the goal with <code>h</code></td></tr><tr><td>goal <code>Q</code>, hypothesis <code>h : P &rarr; Q</code></td><td><code>apply h</code></td><td>goal becomes <code>P</code></td></tr><tr><td>goal <code>P &and; Q</code> or <code>P &harr; Q</code></td><td><code>constructor</code></td><td>splits into two goals</td></tr><tr><td>hypothesis <code>h : P &and; Q</code> or <code>&exist; x, P x</code></td><td><code>obtain ⟨hp, hq⟩ := h</code></td><td>takes it apart</td></tr><tr><td>goal <code>P &or; Q</code></td><td><code>left  /  right</code></td><td>choose which side to prove</td></tr><tr><td>hypothesis <code>h : P &or; Q</code></td><td><code>rcases h with hp | hq</code></td><td>case analysis: two goals</td></tr><tr><td>goal <code>&exist; x, P x</code></td><td><code>use a</code></td><td>provide the witness <code>a</code></td></tr><tr><td>goal <code>&not;P</code></td><td><code>intro h</code></td><td><code>&not;P</code> means <code>P &rarr; False</code></td></tr><tr><td>any goal</td><td><code>by_contra h</code></td><td>proof by contradiction: assume the negation as <code>h</code>, goal <code>False</code></td></tr><tr><td>contradictory hypotheses</td><td><code>contradiction</code></td><td>closes the goal</td></tr></tbody></table><div class="code" data-web="1"><div class="code-head"><span>Level 1 examples</span></div><pre><code class="lean">example (P Q : Prop) (hP : P) (hPQ : P → Q) : Q := by
+<section class="sec" id="tactics"><p class="kicker">The core of the workshop</p><h2>Tactics, step by step</h2>
+<p class="lead">A tactic is a command that changes the goal. We climb a ladder: each step introduces <strong>one new tactic</strong>, first on statements it proves alone, then <strong>combined with the tactics before it</strong>. Several steps end by showing where the tactic stops, which motivates the next one.</p>
+<ol class="ladder"><li><a href="#t-rfl"><span>1</span><code>rfl</code></a></li><li><a href="#t-ring"><span>2</span><code>ring</code></a></li><li><a href="#t-intro"><span>3</span><code>intro</code></a></li><li><a href="#t-exact"><span>4</span><code>exact</code></a></li><li><a href="#t-apply"><span>5</span><code>apply</code></a></li><li><a href="#t-rw"><span>6</span><code>rw</code></a></li><li><a href="#t-auto"><span>7</span><code>norm_num…</code></a></li><li><a href="#t-constructor"><span>8</span><code>constructor</code></a></li><li><a href="#t-use"><span>9</span><code>use</code></a></li><li><a href="#t-obtain"><span>10</span><code>obtain</code></a></li><li><a href="#t-or"><span>11</span><code>rcases</code></a></li><li><a href="#t-have"><span>12</span><code>have</code></a></li><li><a href="#t-induction"><span>13</span><code>induction</code></a></li><li><a href="#t-final"><span>★</span><code>challenges</code></a></li></ol><div class="step" id="t-rfl"><div class="step-head"><span class="step-n">1</span><h3><code>rfl</code>: true by definition</h3> <span class="uses new">first tactic</span></div><p class="idea">Both sides are <em>the same thing</em>, after computing or unfolding definitions.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="ib-goal"><span class="t">⊢</span> 2 + 3 = 5</div></div><div class="ba-arrow"><code>rfl</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-done">No goals</div></div></div><div class="code" data-web="1"><pre><code class="lean">example : 2 + 3 = 5 := by rfl
+
+example (a : ℕ) : a = a := by rfl
+
+example : (fun x : ℕ =&gt; x * x) 7 = 49 := by rfl
+
+example (n : ℕ) : n + 0 = n := by rfl      -- true by the definition of +</code></pre></div><p><strong>Where <code>rfl</code> stops.</strong> These are true, but not <em>by definition</em>. Try them: Lean refuses.</p><div class="code" data-web="1"><pre><code class="lean">example (n : ℕ) : 0 + n = n := by rfl        -- ✗ + is defined by recursion on the right
+example (a b : ℕ) : a + b = b + a := by rfl  -- ✗ needs a proof, not a computation
+example : (2 : ℝ) + 2 = 4 := by rfl          -- ✗ real numbers cannot be computed</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example : 12 * 12 = 144 := by
+  sorry
+
+example (x : ℝ) : x = x := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">-- both:
+rfl</code></pre></details></div><div class="step" id="t-ring"><div class="step-head"><span class="step-n">2</span><h3><code>ring</code>: algebraic identities</h3> <span class="uses new">new, on its own</span></div><p class="idea">An identity true in every commutative ring: <code>ring</code> expands both sides and compares them. This fixes the second failure of <code>rfl</code>.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">a b</span> : ℕ</div><div class="ib-goal"><span class="t">⊢</span> a + b = b + a</div></div><div class="ba-arrow"><code>ring</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-done">No goals</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (a b : ℕ) : a + b = b + a := by ring
+
+example (x y : ℝ) : (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2 := by ring
+
+example (a b c : ℤ) : a * (b + c) - a * c = a * b := by ring
+
+example (x : ℝ) : (x + 1) * (x - 1) = x ^ 2 - 1 := by ring</code></pre></div><p><strong>Where <code>ring</code> stops.</strong> It never looks at hypotheses:</p><div class="code" data-web="1"><pre><code class="lean">example (a b : ℝ) (h : a = 2 * b) : a + b = 3 * b := by ring   -- ✗ (step 6 fixes this)</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (a b : ℝ) : (a + b) ^ 3 = a ^ 3 + 3 * a ^ 2 * b + 3 * a * b ^ 2 + b ^ 3 := by
+  sorry
+
+example (x y : ℤ) : (x - y) * (x + y) = x ^ 2 - y ^ 2 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">-- both:
+ring</code></pre></details></div><div class="step" id="t-intro"><div class="step-head"><span class="step-n">3</span><h3><code>intro</code>: let x be arbitrary / assume</h3> <span class="uses">combines with <code>rfl</code>, <code>ring</code></span></div><p class="idea">To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>x</mi><mo separator="true">,</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\forall x,\ P(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∀</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>: <em>let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> be arbitrary</em>. To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>: <em>assume <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></em>. <code>intro</code> never finishes a proof alone: it prepares the goal for the tactics you already know.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="ib-goal"><span class="t">⊢</span> ∀ x : ℝ, (x + 1) ^ 2 = x ^ 2 + 2 * x + 1</div></div><div class="ba-arrow"><code>intro x</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-hyp"><span class="n">x</span> : ℝ</div><div class="ib-goal"><span class="t">⊢</span> (x + 1) ^ 2 = x ^ 2 + 2 * x + 1</div></div></div><div class="code" data-web="1"><pre><code class="lean">example : ∀ n : ℕ, n + 0 = n := by
+  intro n           -- let n be a natural number
+  rfl
+
+example : ∀ x : ℝ, (x + 1) ^ 2 = x ^ 2 + 2 * x + 1 := by
+  intro x
+  ring
+
+example : ∀ a b : ℤ, (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
+  intro a b         -- several at once
+  ring</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example : ∀ x y : ℝ, x * y * 2 = 2 * y * x := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">intro x y
+ring</code></pre></details></div><div class="step" id="t-exact"><div class="step-head"><span class="step-n">4</span><h3><code>exact</code>: we already have it</h3> <span class="uses">combines with <code>intro</code></span></div><p class="idea">The goal is <em>exactly</em> a hypothesis, or exactly a known theorem.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">P</span> : Prop</div><div class="st-hyp"><span class="n">hP</span> : P</div><div class="ib-goal"><span class="t">⊢</span> P</div></div><div class="ba-arrow"><code>exact hP</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-done">No goals</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (P : Prop) (hP : P) : P := by
+  exact hP
+
+example (P : Prop) : P → P := by
+  intro hP          -- assume P
+  exact hP
+
+example (P Q : Prop) : P → Q → P := by
+  intro hP hQ
+  exact hP
+
+-- exact also takes theorems from Mathlib
+example (x : ℝ) : 0 ≤ x ^ 2 := by
+  exact sq_nonneg x</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (P Q R : Prop) : P → Q → R → Q := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">intro hP hQ hR
+exact hQ</code></pre></details></div><div class="step" id="t-apply"><div class="step-head"><span class="step-n">5</span><h3><code>apply</code>: work backwards</h3> <span class="uses">combines with <code>intro</code>, <code>exact</code></span></div><p class="idea">To get <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\to Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> it suffices to prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span>. <code>apply h</code> replaces the goal by what <code>h</code> needs.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">hPQ</span> : P → Q</div><div class="st-hyp"><span class="n">hP</span> : P</div><div class="ib-goal"><span class="t">⊢</span> Q</div></div><div class="ba-arrow"><code>apply hPQ</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-hyp"><span class="n">hPQ</span> : P → Q</div><div class="st-hyp"><span class="n">hP</span> : P</div><div class="ib-goal"><span class="t">⊢</span> P</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (P Q : Prop) (hPQ : P → Q) (hP : P) : Q := by
   apply hPQ
   exact hP
 
@@ -428,60 +501,192 @@ example (P Q R : Prop) (hPQ : P → Q) (hQR : Q → R) : P → R := by
   apply hPQ
   exact hP
 
-example (P Q : Prop) (h : P ∨ Q) : Q ∨ P := by
+-- with a theorem: mul_pos : 0 &lt; a → 0 &lt; b → 0 &lt; a * b  gives two goals
+example (x y : ℝ) (hx : 0 &lt; x) (hy : 0 &lt; y) : 0 &lt; x * y := by
+  apply mul_pos
+  · exact hx
+  · exact hy</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (P Q R S : Prop) (h₁ : P → Q) (h₂ : Q → R) (h₃ : R → S) (hP : P) : S := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">apply h₃
+apply h₂
+apply h₁
+exact hP</code></pre></details></div><div class="step" id="t-rw"><div class="step-head"><span class="step-n">6</span><h3><code>rw</code>: replace equals by equals</h3> <span class="uses">combines with <code>ring</code>, <code>intro</code></span></div><p class="idea">With <code>h : a = b</code>, <code>rw [h]</code> replaces every <code>a</code> in the goal by <code>b</code>, then tries <code>rfl</code>. This fixes the failure of <code>ring</code> in step 2.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">h</span> : a = 2 * b</div><div class="ib-goal"><span class="t">⊢</span> a + b = 3 * b</div></div><div class="ba-arrow"><code>rw [h]</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-hyp"><span class="n">h</span> : a = 2 * b</div><div class="ib-goal"><span class="t">⊢</span> 2 * b + b = 3 * b</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (a b : ℕ) (h : a = b) : a + 1 = b + 1 := by
+  rw [h]            -- goal b + 1 = b + 1: closed automatically
+
+example (a b : ℝ) (h : a = 2 * b) : a + b = 3 * b := by
+  rw [h]            -- goal: 2 * b + b = 3 * b
+  ring
+
+example (a b c : ℝ) (h₁ : a = b + 1) (h₂ : b = c ^ 2) : a = c ^ 2 + 1 := by
+  rw [h₁, h₂]       -- several rewrites in a row
+
+example : ∀ x y : ℝ, x = y → x ^ 2 = y ^ 2 := by
+  intro x y h
+  rw [h]</code></pre></div><p class="small muted"><code>rw [← h]</code> rewrites from right to left (type <code>\l</code>); <code>rw [h] at h₂</code> rewrites inside a hypothesis.</p><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (x y : ℝ) (h : y = x + 2) : y ^ 2 = x ^ 2 + 4 * x + 4 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">rw [h]
+ring</code></pre></details></div><div class="step" id="t-auto"><div class="step-head"><span class="step-n">7</span><h3><code>norm_num</code>, <code>linarith</code>, <code>omega</code>: automation</h3> <span class="uses">combines with <code>intro</code></span></div><p class="idea">Numbers: <code>norm_num</code> (fixes the third failure of <code>rfl</code>). Linear inequalities and equations from hypotheses: <code>linarith</code>. Arithmetic in ℕ and ℤ, including <code>%</code>: <code>omega</code>.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">x y</span> : ℝ</div><div class="st-hyp"><span class="n">h₁</span> : x &lt; y</div><div class="st-hyp"><span class="n">h₂</span> : y &lt; 3</div><div class="ib-goal"><span class="t">⊢</span> x &lt; 3</div></div><div class="ba-arrow"><code>linarith</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-done">No goals</div></div></div><div class="code" data-web="1"><pre><code class="lean">example : (2 : ℝ) + 2 = 4 := by norm_num
+example : (3 : ℝ) / 4 + 1 / 4 = 1 := by norm_num
+example : Nat.Prime 37 := by norm_num
+
+example (x y : ℝ) (h₁ : x &lt; y) (h₂ : y &lt; 3) : x &lt; 3 := by linarith
+example (x : ℝ) (h : 2 * x + 1 = 7) : x = 3 := by linarith
+
+example (n : ℕ) (h : n % 2 = 1) : n ≠ 0 := by omega
+
+example : ∀ x : ℝ, x &gt; 2 → 2 * x &gt; 4 := by
+  intro x hx
+  linarith</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (a b : ℝ) (h₁ : a + b = 10) (h₂ : a - b = 2) : a = 6 := by
+  sorry
+
+example : ∀ n : ℕ, n &lt; 5 → n * 2 &lt; 10 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">-- first:
+linarith
+
+-- second:
+intro n h
+omega</code></pre></details></div><div class="step" id="t-constructor"><div class="step-head"><span class="step-n">8</span><h3><code>constructor</code>: prove both parts</h3> <span class="uses">combines with <code>rfl</code>, <code>norm_num</code>, <code>ring</code>, <code>intro</code>, <code>linarith</code>, <code>rw</code></span></div><p class="idea">To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\land Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>, prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> and prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>. To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>↔</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\leftrightarrow Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↔</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>, prove both directions. The dot <code>·</code> (type <code>\.</code>) focuses on one goal.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="ib-goal"><span class="t">⊢</span> 2 + 2 = 4 ∧ 3 &lt; 5</div></div><div class="ba-arrow"><code>constructor</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-case">case left</div><div class="ib-goal"><span class="t">⊢</span> 2 + 2 = 4</div><div class="st-case">case right</div><div class="ib-goal"><span class="t">⊢</span> 3 &lt; 5</div></div></div><div class="code" data-web="1"><pre><code class="lean">example : 2 + 2 = 4 ∧ 3 &lt; 5 := by
+  constructor
+  · rfl
+  · norm_num
+
+example (x : ℝ) : (x + 1) ^ 2 = x ^ 2 + 2 * x + 1 ∧ 0 &lt; x ^ 2 + 1 := by
+  constructor
+  · ring
+  · positivity
+
+example (x : ℝ) : 2 * x = 6 ↔ x = 3 := by
+  constructor
+  · intro h         -- (→)
+    linarith
+  · intro h         -- (←)
+    rw [h]
+    norm_num</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (a : ℝ) (h : a = 2) : a + a = 4 ∧ a * a = 4 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">constructor
+· rw [h]
+  norm_num
+· rw [h]
+  norm_num</code></pre></details></div><div class="step" id="t-use"><div class="step-head"><span class="step-n">9</span><h3><code>use</code>: give a witness</h3> <span class="uses">combines with <code>norm_num</code>, <code>constructor</code></span></div><p class="idea">To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>x</mi><mo separator="true">,</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\exists x,\ P(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∃</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>, name a specific <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> and then prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="ib-goal"><span class="t">⊢</span> ∃ x : ℝ, 2 * x = 6</div></div><div class="ba-arrow"><code>use 3</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="ib-goal"><span class="t">⊢</span> 2 * 3 = 6</div></div></div><div class="code" data-web="1"><pre><code class="lean">example : ∃ x : ℝ, 2 * x = 6 := by
+  use 3
+  norm_num
+
+example : ∃ x : ℝ, 0 &lt; x ∧ x ^ 2 = 4 := by
+  use 2
+  constructor
+  · norm_num
+  · norm_num</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example : ∃ x : ℝ, 3 * x + 1 = 10 := by
+  sorry
+
+example : ∃ a b : ℝ, a + b = 5 ∧ a - b = 1 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">-- first:
+use 3
+norm_num
+
+-- second:
+use 3, 2
+constructor
+· norm_num
+· norm_num</code></pre></details></div><div class="step" id="t-obtain"><div class="step-head"><span class="step-n">10</span><h3><code>obtain</code>: take a hypothesis apart</h3> <span class="uses">combines with <code>intro</code>, <code>exact</code>, <code>constructor</code>, <code>use</code>, <code>rw</code>, <code>ring</code></span></div><p class="idea">To <em>use</em> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∧</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\land Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∃</mi><mi>x</mi><mo separator="true">,</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\exists x,\ P(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∃</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span>, split it into its pieces and name them. Compare with <code>constructor</code> and <code>use</code>, which <em>build</em> these.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">n</span> : ℕ</div><div class="st-hyp"><span class="n">h</span> : ∃ k, n = 2 * k</div><div class="ib-goal"><span class="t">⊢</span> …</div></div><div class="ba-arrow"><code>obtain ⟨k, hk⟩ := h</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-hyp"><span class="n">n k</span> : ℕ</div><div class="st-hyp"><span class="n">hk</span> : n = 2 * k</div><div class="ib-goal"><span class="t">⊢</span> …</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (P Q : Prop) (h : P ∧ Q) : Q := by
+  obtain ⟨hP, hQ⟩ := h
+  exact hQ
+
+theorem my_and_swap (p q : Prop) : p ∧ q → q ∧ p := by
+  intro h
+  obtain ⟨hp, hq⟩ := h
+  constructor
+  · exact hq
+  · exact hp
+
+-- the sum of two even numbers is even: six tactics working together
+example (m n : ℕ) (hm : ∃ a, m = 2 * a) (hn : ∃ b, n = 2 * b) :
+    ∃ c, m + n = 2 * c := by
+  obtain ⟨a, ha⟩ := hm
+  obtain ⟨b, hb⟩ := hn
+  use a + b
+  rw [ha, hb]
+  ring</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (n : ℤ) (h : ∃ k, n = 2 * k + 1) : ∃ k, n + 1 = 2 * k := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">obtain ⟨k, hk⟩ := h
+use k + 1
+rw [hk]
+ring</code></pre></details></div><div class="step" id="t-or"><div class="step-head"><span class="step-n">11</span><h3><code>left</code>, <code>right</code>, <code>rcases</code>: working with “or”</h3> <span class="uses">combines with <code>intro</code>, <code>exact</code>, <code>rw</code>, <code>norm_num</code></span></div><p class="idea">To prove <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\lor Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∨</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>, choose a side. To use <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\lor Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∨</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>, argue by cases: one goal for each.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">h</span> : P ∨ Q</div><div class="ib-goal"><span class="t">⊢</span> R</div></div><div class="ba-arrow"><code>rcases h with hP | hQ</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-case">case inl</div><div class="st-hyp"><span class="n">hP</span> : P</div><div class="ib-goal"><span class="t">⊢</span> R</div><div class="st-case">case inr</div><div class="st-hyp"><span class="n">hQ</span> : Q</div><div class="ib-goal"><span class="t">⊢</span> R</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (P Q : Prop) (hP : P) : P ∨ Q := by
+  left
+  exact hP
+
+example (P Q : Prop) : P ∨ Q → Q ∨ P := by
+  intro h
   rcases h with hP | hQ
   · right
     exact hP
   · left
     exact hQ
 
-example (P Q : Prop) : P ∧ Q ↔ Q ∧ P := by
-  constructor
-  · rintro ⟨hp, hq⟩      -- rintro = intro + obtain
-    exact ⟨hq, hp⟩       -- ⟨_, _⟩ builds an ∧ (or ∃) directly
-  · rintro ⟨hq, hp⟩
-    exact ⟨hp, hq⟩</code></pre></div>
-<p class="small muted">The dot <code>·</code> (type <code>\.</code>) focuses on one goal; indentation matters.</p>
-
-<h3 id="lvl2"><span class="lvl">Level 2</span> Equalities and rewriting</h3>
-<table class="tbl tac"><thead><tr><th>If you see&hellip;</th><th>Tactic</th><th>What it does</th></tr></thead><tbody><tr><td>goal <code>a = a</code></td><td><code>rfl</code></td><td>both sides are the same by definition</td></tr><tr><td>hypothesis <code>h : a = b</code></td><td><code>rw [h]</code></td><td>replaces <code>a</code> by <code>b</code> in the goal (then tries <code>rfl</code>)</td></tr><tr><td>want to go from <code>b</code> to <code>a</code></td><td><code>rw [← h]</code></td><td>rewrites right-to-left (type <code>\l</code>)</td></tr><tr><td>rewrite in a hypothesis</td><td><code>rw [h] at h'</code></td><td>rewrites inside <code>h'</code></td></tr><tr><td>a definition hides the goal</td><td><code>unfold IsEven</code></td><td>unfolds the definition</td></tr><tr><td>a chain of equalities</td><td><code>calc</code></td><td>write the computation like on paper</td></tr></tbody></table><div class="code" data-web="1"><div class="code-head"><span>Level 2 examples</span></div><pre><code class="lean">example (a b c : ℕ) (h₁ : a = b) (h₂ : b = c) : a = c := by
-  rw [h₁]        -- goal: b = c
-  exact h₂
-
-example (a b c : ℕ) (h₁ : a = b) (h₂ : b = c) : a = c := by
-  rw [h₁, h₂]    -- several rewrites; closes with rfl
-
-example (a b : ℝ) (h₁ : a = 2 * b) (h₂ : b = 3) : a = 6 := by
-  calc a = 2 * b := h₁
-    _ = 2 * 3 := by rw [h₂]
-    _ = 6 := by norm_num</code></pre></div>
-
-<h3 id="lvl3"><span class="lvl">Level 3</span> Automation</h3>
-<table class="tbl tac"><thead><tr><th>If you see&hellip;</th><th>Tactic</th><th>What it does</th></tr></thead><tbody><tr><td>anything that should &ldquo;simplify away&rdquo;</td><td><code>simp</code></td><td>simplifies using hundreds of known lemmas</td></tr><tr><td>numerical facts: <code>2^10 = 1024</code>, <code>Nat.Prime 97</code></td><td><code>norm_num</code></td><td>computes with numbers</td></tr><tr><td>algebraic identity in a commutative ring</td><td><code>ring</code></td><td>proves it by normalising both sides</td></tr><tr><td>linear (in)equalities from hypotheses</td><td><code>linarith</code></td><td>linear arithmetic over ordered fields</td></tr><tr><td>goal <code>0 &lt; e</code> or <code>0 &le; e</code></td><td><code>positivity</code></td><td>proves positivity syntactically</td></tr><tr><td>integer / natural arithmetic, <code>%</code>, <code>/</code> by constants</td><td><code>omega</code></td><td>decision procedure for linear arithmetic over ℕ, ℤ</td></tr><tr><td>don&rsquo;t know the lemma name</td><td><code>exact?</code></td><td>searches Mathlib and suggests <code>Try this: exact &hellip;</code></td></tr><tr><td>same, but partial</td><td><code>apply?</code></td><td>suggests lemmas whose conclusion matches</td></tr></tbody></table><div class="code" data-web="1"><div class="code-head"><span>Level 3 examples</span></div><pre><code class="lean">example : (2 : ℝ) ^ 10 = 1024 := by norm_num
-
-example : Nat.Prime 97 := by norm_num
-
-example (x y : ℝ) : (x - y) * (x + y) = x ^ 2 - y ^ 2 := by ring
-
-example (x y : ℝ) (h₁ : x &lt; y) (h₂ : y &lt; 3) : x &lt; 3 := by linarith
-
-example (x : ℝ) : 0 &lt; x ^ 2 + 1 := by positivity
-
-example (n : ℕ) (h : n % 2 = 1) : n ≠ 0 := by omega</code></pre></div>
-
-<h3 id="lvl4"><span class="lvl">Level 4</span> Structuring a proof</h3>
-<table class="tbl tac"><thead><tr><th>If you see&hellip;</th><th>Tactic</th><th>What it does</th></tr></thead><tbody><tr><td>you need an intermediate fact</td><td><code>have h : P := by …</code></td><td>proves <code>P</code> and adds it as <code>h</code></td></tr><tr><td>split into cases on a statement</td><td><code>by_cases h : P</code></td><td>two goals: with <code>h : P</code> and with <code>h : &not;P</code></td></tr><tr><td>statement about all <code>n : ℕ</code></td><td><code>induction n with …</code></td><td>base case and inductive step</td></tr><tr><td>negations to push inside</td><td><code>push_neg at h</code></td><td><code>&not;&forall;</code> becomes <code>&exist;&not;</code>, <code>&not;(a &le; b)</code> becomes <code>b &lt; a</code></td></tr><tr><td>make the goal explicit</td><td><code>show P</code></td><td>states the goal (checks it matches)</td></tr><tr><td>not finished yet</td><td><code>sorry</code></td><td>skip; come back later</td></tr></tbody></table><div class="code" data-web="1"><div class="code-head"><span>Level 4 examples</span></div><pre><code class="lean">example (a b : ℝ) (ha : 0 &lt; a) (hb : 0 &lt; b) : 0 &lt; a * b + a := by
+example (x : ℝ) (h : x = 1 ∨ x = -1) : x ^ 2 = 1 := by
+  rcases h with h | h
+  · rw [h]
+    norm_num
+  · rw [h]
+    norm_num</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (P Q R : Prop) (h : P ∨ Q) (hPR : P → R) (hQR : Q → R) : R := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">rcases h with hP | hQ
+· apply hPR
+  exact hP
+· apply hQR
+  exact hQ</code></pre></details></div><div class="step" id="t-have"><div class="step-head"><span class="step-n">12</span><h3><code>have</code>: an intermediate step</h3> <span class="uses">combines with <code>linarith</code>, <code>rw</code>, <code>norm_num</code></span></div><p class="idea">Prove a fact on the way, give it a name, then use it: the Lean version of &ldquo;first we show that&hellip;&rdquo;.</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">ha</span> : 0 &lt; a</div><div class="st-hyp"><span class="n">hb</span> : 0 &lt; b</div><div class="ib-goal"><span class="t">⊢</span> 0 &lt; a * b + a</div></div><div class="ba-arrow"><code>have hab : 0 &lt; a * b := mul_pos ha hb</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-hyp"><span class="n">ha</span> : 0 &lt; a</div><div class="st-hyp"><span class="n">hb</span> : 0 &lt; b</div><div class="st-hyp"><span class="n">hab</span> : 0 &lt; a * b</div><div class="ib-goal"><span class="t">⊢</span> 0 &lt; a * b + a</div></div></div><div class="code" data-web="1"><pre><code class="lean">example (a b : ℝ) (ha : 0 &lt; a) (hb : 0 &lt; b) : 0 &lt; a * b + a := by
   have hab : 0 &lt; a * b := mul_pos ha hb
   linarith
 
-example (x : ℝ) : 0 ≤ |x| := by
-  by_cases h : 0 ≤ x
-  · rw [abs_of_nonneg h]
-    exact h
-  · push_neg at h            -- h : x &lt; 0
-    rw [abs_of_neg h]
-    linarith</code></pre></div>
-</section>
+example (x : ℝ) (h : 3 * x - 2 = 7) : x ^ 2 = 9 := by
+  have hx : x = 3 := by linarith
+  rw [hx]
+  norm_num</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">example (x y : ℝ) (h₁ : x + y = 5) (h₂ : x - y = 1) : x * y = 6 := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">have hx : x = 3 := by linarith
+have hy : y = 2 := by linarith
+rw [hx, hy]
+norm_num</code></pre></details></div><div class="step" id="t-induction"><div class="step-head"><span class="step-n">13</span><h3><code>induction</code>: from n to n + 1</h3> <span class="uses">combines with <code>rfl</code>, <code>rw</code>, <code>ring</code></span></div><p class="idea">Prove the statement for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, then prove it for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> assuming it for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> (the hypothesis <code>ih</code>).</p><div class="ba"><div class="ib"><div class="ib-h">Before</div><div class="st-hyp"><span class="n">n</span> : ℕ</div><div class="ib-goal"><span class="t">⊢</span> double n = 2 * n</div></div><div class="ba-arrow"><code>induction n with …</code><span>&rarr;</span></div><div class="ib"><div class="ib-h">After</div><div class="st-case">case zero</div><div class="ib-goal"><span class="t">⊢</span> double 0 = 2 * 0</div><div class="st-case">case succ</div><div class="st-hyp"><span class="n">k</span> : ℕ</div><div class="st-hyp"><span class="n">ih</span> : double k = 2 * k</div><div class="ib-goal"><span class="t">⊢</span> double (k + 1) = 2 * (k + 1)</div></div></div><div class="code" data-web="1"><pre><code class="lean">def double : ℕ → ℕ
+  | 0 =&gt; 0
+  | n + 1 =&gt; double n + 2
+
+theorem double_eq (n : ℕ) : double n = 2 * n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ k ih =&gt;
+    rw [double, ih]     -- unfold one step, then use the hypothesis
+    ring</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>Your turn</span></div><pre><code class="lean">def sumTo : ℕ → ℕ
+  | 0 =&gt; 0
+  | n + 1 =&gt; sumTo n + (n + 1)
+
+-- 0 + 1 + ⋯ + n = n(n+1)/2, without division:
+theorem two_mul_sumTo (n : ℕ) : 2 * sumTo n = n * (n + 1) := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">induction n with
+| zero =&gt; rfl
+| succ k ih =&gt;
+  rw [sumTo, mul_add 2, ih]
+  ring</code></pre></details></div><div class="step" id="t-final"><div class="step-head"><span class="step-n">★</span><h3>Final challenges</h3><span class="uses">everything so far</span></div><p class="idea">Each problem needs three to five different tactics. Read the goal in the Infoview after every line.</p><div class="code" data-web="1"><div class="code-head"><span>Final challenges</span></div><pre><code class="lean">-- 1. intro, use, constructor, omega, ring
+example : ∀ n : ℕ, ∃ m, n &lt; m ∧ ∃ k, m = 2 * k := by
+  sorry
+
+-- 2. use, rw, norm_num
+example (f : ℝ → ℝ) (hf : ∀ x, f x = 3 * x + 1) : ∃ x, f x = 10 := by
+  sorry
+
+-- 3. intro, obtain, apply, exact
+example (P Q R : Prop) : (P → Q) ∧ (Q → R) → P → R := by
+  sorry</code></pre></div><details class="sol"><summary>Solution</summary><pre><code class="lean">-- 1.
+intro n
+use 2 * n + 2
+constructor
+· omega
+· use n + 1
+  ring
+
+-- 2.
+use 3
+rw [hf]
+norm_num
+
+-- 3.
+intro h hP
+obtain ⟨hPQ, hQR⟩ := h
+apply hQR
+apply hPQ
+exact hP</code></pre></details></div></section>
 <section class="sec" id="examples"><p class="kicker">Putting it together</p><h2>Real mathematics</h2>
 <h3>Even numbers, step by step</h3>
 <div class="stepper" data-ex="even"></div>
