@@ -229,7 +229,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: cent
 </div></section>
 
 <div class="layout">
-  <nav class="toc" aria-label="On this page"><ol><li><a href="#overview">Plan</a></li><li><a href="#why">Why Lean?</a></li><li><a href="#install">Installation</a></li><li><a href="#first-file">First file</a></li><li><a href="#infoview">Infoview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#tactics">Tactics</a></li><li><a href="#lvl1" class=sub>Logic</a></li><li><a href="#lvl2" class=sub>Rewriting</a></li><li><a href="#lvl3" class=sub>Automation</a></li><li><a href="#lvl4" class=sub>Structure</a></li><li><a href="#examples">Real mathematics</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#blueprint">Blueprints</a></li><li><a href="#fta" class=sub>FTA blueprint</a></li><li><a href="#ai" class=sub>AI agents</a></li><li><a href="#cheatsheet">Cheat sheet</a></li><li><a href="#next">Next steps</a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><ol><li><a href="#overview">Plan</a></li><li><a href="#why">Why Lean?</a></li><li><a href="#install">Installation</a></li><li><a href="#first-file">First file</a></li><li><a href="#infoview">Infoview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#tactics">Tactics</a></li><li><a href="#lvl1" class=sub>Logic</a></li><li><a href="#lvl2" class=sub>Rewriting</a></li><li><a href="#lvl3" class=sub>Automation</a></li><li><a href="#lvl4" class=sub>Structure</a></li><li><a href="#examples">Real mathematics</a></li><li><a href="#definitions">Definitions</a></li><li><a href="#def-analysis" class=sub>Analysis</a></li><li><a href="#def-calculus" class=sub>Calculus</a></li><li><a href="#def-algebra" class=sub>Algebra</a></li><li><a href="#def-nt" class=sub>Number theory</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#blueprint">Blueprints</a></li><li><a href="#fta" class=sub>FTA blueprint</a></li><li><a href="#ai" class=sub>AI agents</a></li><li><a href="#cheatsheet">Cheat sheet</a></li><li><a href="#next">Next steps</a></li></ol></nav>
   <main>
 <section class="sec" id="overview"><p class="kicker">Plan</p><h2>Today&rsquo;s plan</h2>
 <p class="lead">A hands-on introduction: by the end you will have Lean and Mathlib running on your own laptop, know how to read the Infoview, and have proved your first theorems with about twenty tactics.</p>
@@ -240,6 +240,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 24px; text-align: cent
   <li><span class="t">10 min</span><a href="#anatomy">Anatomy of a theorem</a> <code>def</code>, <code>theorem</code>, <code>lemma</code>, <code>example</code></li>
   <li><span class="t">40 min</span><a href="#tactics">Tactics</a> in four levels: logic, rewriting, automation, structure</li>
   <li><span class="t">10 min</span><a href="#examples">Real mathematics</a> induction, primes, &radic;2, limits</li>
+  <li><span class="t">15 min</span><a href="#definitions">Translating definitions</a> analysis, calculus, algebra, number theory</li>
   <li><span class="t">20 min</span><a href="#exercises">Exercises</a> fill in the <code>sorry</code>s</li>
   <li><span class="t">15 min</span><a href="#blueprint">Blueprints</a> a <a href="#fta">blueprint for the fundamental theorem of algebra</a>, and <a href="#ai">AI agents</a></li>
   <li><span class="t">5 min</span><a href="#next">Where to go next</a></li>
@@ -513,6 +514,223 @@ theorem const_converges (c : ℝ) : ConvergesTo (fun _ =&gt; c) c := by
   use 0               -- choose N = 0
   intro n _           -- let n ≥ N
   simp [hε]           -- |c - c| = 0 &lt; ε</code></pre></div>
+</section>
+<section class="sec" id="definitions"><p class="kicker">Formalising definitions</p><h2>Translating definitions into Lean</h2>
+<p class="lead">A mathematical definition is a sentence of logic; formalising it is an almost word-for-word translation. Before translating, answer three questions.</p>
+<div class="grid3">
+<div class="card"><h4>1. What is the object?</h4><ul class="small">
+<li>sequence <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>n</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>: <code>a : ℕ → ℝ</code> (so <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">a_n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is <code>a n</code>)</li>
+<li>function <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi mathvariant="double-struck">R</mi><mo>→</mo><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">f:\mathbb R\to\mathbb R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>: <code>f : ℝ → ℝ</code></li>
+<li>subset <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊆</mo><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">S\subseteq\mathbb R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊆</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>: <code>S : Set ℝ</code></li>
+<li>an abstract group: <code>G : Type*</code> with <code>[Group G]</code></li></ul></div>
+<div class="card"><h4>2. What does it produce?</h4><ul class="small">
+<li>a <strong>property</strong> (convergent, prime, open): <code>def … : Prop</code></li>
+<li>a <strong>new object</strong> (partial sums, a set): <code>def … : ℝ</code>, <code>: Set ℝ</code>, &hellip;</li>
+<li><strong>data plus axioms</strong> (group, ring, metric space): <code>structure</code> or <code>class</code></li></ul></div>
+<div class="card"><h4>3. Translate word by word</h4><ul class="small">
+<li>for every <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>: <code>∀ ε &gt; 0,</code></li>
+<li>there is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>∈</mo><mi mathvariant="double-struck">N</mi></mrow><annotation encoding="application/x-tex">N\in\mathbb N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">N</span></span></span></span>: <code>∃ N : ℕ,</code></li>
+<li>for all <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">n\ge N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>: <code>∀ n ≥ N,</code></li>
+<li>if &hellip; then: <code>→</code>, and/or: <code>∧ ∨</code></li>
+<li><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>x</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">x</span><span class="mord">∣</span></span></span></span>: <code>|x|</code>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">x\in S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span>: <code>x ∈ S</code></li></ul></div>
+</div>
+<p class="small muted"><code>∀ ε &gt; 0, P ε</code> is short for <code>∀ ε, ε &gt; 0 → P ε</code>, and <code>∃ δ &gt; 0, P δ</code> for <code>∃ δ, δ &gt; 0 ∧ P δ</code>. Each definition can use the ones before it: this is how a theory is built.</p>
+
+<h3 id="def-analysis"><span class="lvl">Analysis</span> Sequences</h3>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>→</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">a_n\to L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> means <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mtext> </mtext><mi mathvariant="normal">∃</mi><mi>N</mi><mo>∈</mo><mi mathvariant="double-struck">N</mi><mtext> </mtext><mi mathvariant="normal">∀</mi><mi>n</mi><mo>≥</mo><mi>N</mi><mo>:</mo><mtext> </mtext><mi mathvariant="normal">∣</mi><msub><mi>a</mi><mi>n</mi></msub><mo>−</mo><mi>L</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\forall\varepsilon&gt;0\ \exists N\in\mathbb N\ \forall n\ge N:\ |a_n-L|&lt;\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">∀</span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">0</span><span class="mspace"> </span><span class="mord">∃</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord mathbb">N</span><span class="mspace"> </span><span class="mord">∀</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span>. In Lean, literally:</p>
+<div class="code" data-web="1"><div class="code-head"><span>Sequences and series</span></div><pre><code class="lean">/-- `a n → L` -/
+def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| &lt; ε
+
+/-- convergent = has some limit (reuses the definition above) -/
+def Convergent (a : ℕ → ℝ) : Prop :=
+  ∃ L, ConvergesTo a L
+
+def IsCauchy (a : ℕ → ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N, |a m - a n| &lt; ε
+
+def BoundedSeq (a : ℕ → ℝ) : Prop :=
+  ∃ M, ∀ n, |a n| ≤ M
+
+def Increasing (a : ℕ → ℝ) : Prop :=
+  ∀ n, a n ≤ a (n + 1)
+
+/-- a new object, not a property: S_n = a_0 + … + a_{n-1} -/
+def partialSum (a : ℕ → ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range n, a i
+
+/-- a series converges when its partial sums converge -/
+def SeriesConverges (a : ℕ → ℝ) : Prop :=
+  Convergent (partialSum a)</code></pre></div>
+<p><strong>Always test a new definition</strong>: a trivial example, a real example, and the link to Mathlib.</p>
+<div class="code" data-web="1"><div class="code-head"><span>Testing the definition</span></div><pre><code class="lean">def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| &lt; ε
+
+-- (a) trivial: a constant sequence converges
+example (c : ℝ) : ConvergesTo (fun _ =&gt; c) c := by
+  intro ε hε
+  use 0
+  intro n _
+  simp [hε]
+
+-- (b) real: 1/(n+1) → 0, using the Archimedean property
+example : ConvergesTo (fun n =&gt; 1 / ((n : ℝ) + 1)) 0 := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)       -- N &gt; 1/ε
+  refine ⟨N, fun n hn =&gt; ?_⟩
+  dsimp only
+  have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have hpos : (0 : ℝ) &lt; (n : ℝ) + 1 := by positivity
+  rw [sub_zero, abs_of_pos (one_div_pos.mpr hpos), div_lt_iff₀ hpos]
+  rw [div_lt_iff₀ hε] at hN
+  nlinarith
+
+-- (c) agrees with Mathlib's definition (filters), so all of Mathlib applies
+theorem convergesTo_iff (a : ℕ → ℝ) (L : ℝ) :
+    ConvergesTo a L ↔ Filter.Tendsto a Filter.atTop (nhds L) := by
+  rw [Metric.tendsto_atTop]
+  simp only [Real.dist_eq, ConvergesTo]</code></pre></div>
+<p><strong>The order of quantifiers is the mathematics.</strong> Continuity and uniform continuity differ only in where <code>∀ x</code> stands relative to <code>∃ δ</code>:</p>
+<div class="code" data-web="1"><div class="code-head"><span>Quantifier order</span></div><pre><code class="lean">/-- δ may depend on x and ε -/
+def ContinuousEverywhere (f : ℝ → ℝ) : Prop :=
+  ∀ x, ∀ ε &gt; 0, ∃ δ &gt; 0, ∀ y, |y - x| &lt; δ → |f y - f x| &lt; ε
+
+/-- one δ for all points: depends on ε only -/
+def UniformlyCont (f : ℝ → ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ δ &gt; 0, ∀ x y, |y - x| &lt; δ → |f y - f x| &lt; ε</code></pre></div>
+
+<h3 id="def-calculus"><span class="lvl">Calculus</span> Limits, derivatives, integrals</h3>
+<div class="code" data-web="1"><div class="code-head"><span>Calculus from scratch</span></div><pre><code class="lean">def ConvergesTo (a : ℕ → ℝ) (L : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| &lt; ε
+
+/-- lim_{x → x₀} f(x) = L  (x ≠ x₀) -/
+def HasLimit (f : ℝ → ℝ) (x₀ L : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ δ &gt; 0, ∀ x, 0 &lt; |x - x₀| → |x - x₀| &lt; δ → |f x - L| &lt; ε
+
+/-- continuity at a point -/
+def ContAt (f : ℝ → ℝ) (x₀ : ℝ) : Prop :=
+  ∀ ε &gt; 0, ∃ δ &gt; 0, ∀ x, |x - x₀| &lt; δ → |f x - f x₀| &lt; ε
+
+/-- f'(x₀) = L : the difference quotient tends to L as h → 0.
+    The derivative is *defined through* the limit above. -/
+def HasDeriv (f : ℝ → ℝ) (x₀ L : ℝ) : Prop :=
+  HasLimit (fun h =&gt; (f (x₀ + h) - f x₀) / h) 0 L
+
+/-- left Riemann sum of f on [a, b] with n equal pieces -/
+noncomputable def riemannSum (f : ℝ → ℝ) (a b : ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range n, f (a + i * (b - a) / n) * ((b - a) / n)
+
+/-- ∫_a^b f = I, defined through the limit of Riemann sums -/
+def HasIntegral (f : ℝ → ℝ) (a b I : ℝ) : Prop :=
+  ConvergesTo (riemannSum f a b) I</code></pre></div>
+<p class="small muted"><code>HasIntegral</code> uses only equal subintervals and left endpoints: for continuous functions it gives the usual integral, but the full Riemann definition quantifies over <em>all</em> tagged partitions with mesh <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\to0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. Writing that version is a good exercise in choosing types (a partition is a finite increasing list of points).</p>
+<p>In practice you use Mathlib&rsquo;s versions, which come with thousands of theorems:</p>
+<div class="code" data-web="1"><div class="code-head"><span>The Mathlib way</span></div><pre><code class="lean">-- derivative: HasDerivAt f f' x  and the function  deriv f x
+example (x : ℝ) : HasDerivAt (fun x =&gt; x ^ 2) (2 * x) x := by
+  simpa using hasDerivAt_pow 2 x     -- if the signature changed: exact?
+
+-- integral on an interval: ∫ x in a..b, f x
+example : ∫ x in (0 : ℝ)..1, x = 1 / 2 := by
+  norm_num [integral_id]
+
+-- limit of a function at x₀ (from both sides, x ≠ x₀)
+example (f : ℝ → ℝ) (x₀ L : ℝ) : Prop :=
+  Filter.Tendsto f (nhdsWithin x₀ {x₀}ᶜ) (nhds L)</code></pre></div>
+
+<h3 id="def-algebra"><span class="lvl">Algebra</span> Groups, rings, fields, integral domains</h3>
+<p>Algebraic structures are <strong>data plus axioms</strong>, so we use <code>class</code>: a set with operations, and the properties they satisfy. Declaring it a <code>class</code> lets Lean find the structure automatically and lets us write <code>*</code>, <code>1</code>, <code>⁻¹</code>.</p>
+<div class="code" data-web="1"><div class="code-head"><span>Groups and rings from scratch</span></div><pre><code class="lean">/-- A group: an associative operation with a left identity and left inverses. -/
+class MyGroup (G : Type*) extends Mul G, One G, Inv G where
+  mul_assoc : ∀ a b c : G, a * b * c = a * (b * c)
+  one_mul : ∀ a : G, 1 * a = a
+  inv_mul_cancel : ∀ a : G, a⁻¹ * a = 1
+
+/-- A first theorem from the axioms: left cancellation. -/
+theorem MyGroup.mul_left_cancel {G : Type*} [MyGroup G] {a b c : G}
+    (h : a * b = a * c) : b = c := by
+  calc b = 1 * b := (MyGroup.one_mul b).symm
+    _ = (a⁻¹ * a) * b := by rw [MyGroup.inv_mul_cancel]
+    _ = a⁻¹ * (a * b) := MyGroup.mul_assoc _ _ _
+    _ = a⁻¹ * (a * c) := by rw [h]
+    _ = (a⁻¹ * a) * c := (MyGroup.mul_assoc _ _ _).symm
+    _ = 1 * c := by rw [MyGroup.inv_mul_cancel]
+    _ = c := MyGroup.one_mul c
+
+/-- A ring (with 1, not necessarily commutative). -/
+class MyRing (R : Type*) extends Add R, Mul R, Neg R, Zero R, One R where
+  add_assoc : ∀ a b c : R, a + b + c = a + (b + c)
+  add_comm : ∀ a b : R, a + b = b + a
+  zero_add : ∀ a : R, 0 + a = a
+  neg_add_cancel : ∀ a : R, -a + a = 0
+  mul_assoc : ∀ a b c : R, a * b * c = a * (b * c)
+  one_mul : ∀ a : R, 1 * a = a
+  mul_one : ∀ a : R, a * 1 = a
+  left_distrib : ∀ a b c : R, a * (b + c) = a * b + a * c
+  right_distrib : ∀ a b c : R, (a + b) * c = a * c + b * c</code></pre></div>
+<p>Being a field or an integral domain is a <strong>property</strong> of a commutative ring, so these are <code>def … : Prop</code> on top of Mathlib&rsquo;s <code>CommRing</code>:</p>
+<div class="code" data-web="1"><div class="code-head"><span>Fields and integral domains</span></div><pre><code class="lean">/-- R is a field: 0 ≠ 1 and every nonzero element has an inverse -/
+def IsFieldProp (R : Type*) [CommRing R] : Prop :=
+  (0 : R) ≠ 1 ∧ ∀ a : R, a ≠ 0 → ∃ b, a * b = 1
+
+/-- R is an integral domain: 0 ≠ 1 and no zero divisors -/
+def IsIntegralDomain (R : Type*) [CommRing R] : Prop :=
+  (0 : R) ≠ 1 ∧ ∀ a b : R, a * b = 0 → a = 0 ∨ b = 0
+
+/-- Every field is an integral domain. -/
+theorem IsFieldProp.isIntegralDomain {R : Type*} [CommRing R]
+    (h : IsFieldProp R) : IsIntegralDomain R := by
+  refine ⟨h.1, fun a b hab =&gt; ?_⟩
+  by_cases ha : a = 0
+  · exact Or.inl ha
+  · right
+    obtain ⟨c, hc⟩ := h.2 a ha            -- a * c = 1
+    calc b = (a * c) * b := by rw [hc, one_mul]
+      _ = c * (a * b) := by ring
+      _ = 0 := by rw [hab, mul_zero]</code></pre></div><table class="tbl"><thead><tr><th>Concept</th><th>In Mathlib</th></tr></thead><tbody><tr><td>group, abelian group</td><td><code>[Group G]</code>, <code>[CommGroup G]</code>, additive: <code>[AddCommGroup G]</code></td></tr><tr><td>ring, commutative ring</td><td><code>[Ring R]</code>, <code>[CommRing R]</code></td></tr><tr><td>field</td><td><code>[Field K]</code></td></tr><tr><td>integral domain</td><td><code>[CommRing R] [IsDomain R]</code></td></tr><tr><td>subgroup, normal subgroup, ideal</td><td><code>Subgroup G</code>, <code>H.Normal</code>, <code>Ideal R</code></td></tr><tr><td>homomorphism</td><td><code>G →* H</code> (groups), <code>R →+* S</code> (rings)</td></tr><tr><td>quotient</td><td><code>G ⧸ H</code>, <code>R ⧸ I</code></td></tr></tbody></table>
+
+<h3 id="def-nt"><span class="lvl">Number theory</span> Divisibility, congruences, primes</h3>
+<div class="code" data-web="1"><div class="code-head"><span>Number theory from scratch</span></div><pre><code class="lean">/-- a divides b -/
+def Divides (a b : ℤ) : Prop := ∃ k, b = a * k
+
+/-- a ≡ b (mod n)  means  n ∣ a - b -/
+def ModEq' (n a b : ℤ) : Prop := Divides n (a - b)
+
+/-- p is prime: p ≥ 2 and its only divisors are 1 and p -/
+def IsPrime' (p : ℕ) : Prop := 2 ≤ p ∧ ∀ d : ℕ, d ∣ p → d = 1 ∨ d = p
+
+-- congruence modulo n is an equivalence relation
+theorem ModEq'.refl (n a : ℤ) : ModEq' n a a := ⟨0, by ring⟩
+
+theorem ModEq'.symm {n a b : ℤ} (h : ModEq' n a b) : ModEq' n b a := by
+  obtain ⟨k, hk⟩ := h                       -- a - b = n * k
+  exact ⟨-k, by rw [mul_neg, ← hk]; ring⟩
+
+theorem ModEq'.trans {n a b c : ℤ} (h₁ : ModEq' n a b) (h₂ : ModEq' n b c) :
+    ModEq' n a c := by
+  obtain ⟨k, hk⟩ := h₁
+  obtain ⟨l, hl⟩ := h₂
+  exact ⟨k + l, by rw [mul_add, ← hk, ← hl]; ring⟩</code></pre></div><div class="code" data-web="1"><div class="code-head"><span>The Mathlib way</span></div><pre><code class="lean">-- divisibility: a ∣ b   (type \mid; not the vertical bar |)
+example : (3 : ℤ) ∣ 12 := by norm_num
+
+-- congruence: a ≡ b [ZMOD n]   (for ℕ: a ≡ b [MOD n])
+example : 17 ≡ 2 [ZMOD 5] := by norm_num [Int.ModEq]
+
+-- primes
+example : Nat.Prime 101 := by norm_num
+
+-- the ring ℤ/nℤ
+example : (3 : ZMod 7) * 5 = 1 := by decide</code></pre></div>
+<p class="small muted">Watch the direction: Mathlib&rsquo;s <code>Int.modEq_iff_dvd</code> says <code>a ≡ b [ZMOD n] ↔ n ∣ b - a</code>, with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b-a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span>, not <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a-b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. Both are fine mathematically, but Lean sees the difference.</p>
+
+<h3>Pitfalls when translating</h3>
+<ul>
+  <li><strong>Types.</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> are in <code>ℕ</code>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span> in <code>ℝ</code>; comparing them needs a cast <code>(n : ℝ)</code>. Tactics: <code>exact_mod_cast</code>, <code>push_cast</code>.</li>
+  <li><strong>Division by zero.</strong> In Lean <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/0=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, so <code>1 / n</code> is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. Prefer <code>1 / (n + 1)</code>.</li>
+  <li><strong>Subtraction in ℕ.</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3-5=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> in <code>ℕ</code>. Avoid it in definitions; use <code>ℤ</code>.</li>
+  <li><strong>Indexing.</strong> Sequences start at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>.</li>
+  <li><strong>Quantifier order.</strong> Whatever comes after an <code>∃</code> may depend on everything before it: copy the order of your paper definition exactly.</li>
+  <li><strong>Reinventing Mathlib.</strong> Writing definitions yourself is the best way to learn; for real work, use Mathlib&rsquo;s and prove an equivalence if you need your own form.</li>
+</ul>
 </section>
 <section class="sec" id="exercises"><p class="kicker">Your turn</p><h2>Exercises</h2>
 <p class="lead">Copy this file into your project (or open it in the browser) and replace every <code>sorry</code> with a proof. Done when there are no yellow underlines.</p>
@@ -972,7 +1190,7 @@ Formalise the blueprint in blueprint/src/content.tex. Lean code lives in MyProje
 (function () {
   "use strict";
   // ---------------- Lean highlighter ----------------
-  var KW = "theorem lemma def example by fun have show from let in if then else match with do where structure inductive class instance namespace section end open variable import noncomputable abbrev calc at using deriving Type Prop Sort λ".split(" ");
+  var KW = "theorem lemma def example by fun have show from let in if then else match with do where structure inductive class instance namespace section end open variable import noncomputable abbrev calc at using deriving extends Type Prop Sort λ".split(" ");
   var TAC = "intro intros rintro exact apply refine constructor obtain rcases cases left right use rw rwa rfl simp simp_all norm_num ring ring_nf linarith nlinarith positivity omega decide induction by_cases by_contra push_neg push_cast contradiction exfalso unfold specialize field_simp linear_combination trivial assumption gcongr aesop exact? apply? rw? simp? zero succ".split(" ");
   var kw = {}, tac = {};
   KW.forEach(function (w) { kw[w] = 1; }); TAC.forEach(function (w) { tac[w] = 1; });
