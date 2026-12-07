@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكتيكات Lean 4 الأساسية | Abdullah M. Al-jazy</title>
+<meta name="claude:search" content="صفحة تعليمية بالعربية لورشة مقدمة إلى Lean 4 تشرح سبعة تكتيكات أساسية: rfl و rw و simp و exact و apply و intro و have و let و cases و induction، مع أمثلة قابلة للنسخ وحالة الهدف قبل التكتيك وبعده وتمارين بحلول مخفية. تشبه لوحة المعلومات (infoview) في محرر Lean، بخلفية فاتحة وكتل كود.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ودقيق، كدليل مختبر لطلاب رياضيات
+   IDEA: الصفحة تتصرف مثل لوحة الأهداف (infoview) في محرر Lean
+   PICTURE: لوحة أهداف كبيرة يتحول فيها الهدف خطوة بخطوة حتى يُغلق
+   COLOUR and TYPE: أرض فاتحة، حبر داكن، بني خطوط الكنتور، ماجنتا للتكتيك؛ IBM Plex Sans Arabic + JetBrains Mono
+   LAYOUT: عنوان وصورة في الشاشة الأولى، ثم سبعة أقسام بعمود قراءة واحد وجدول ملخّص وتمارين */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5d66,#9fb2ba);--sea:light-dark(#bfe3ee,#123341);--brown:light-dark(#a8551b,#e08a4c);--mag:light-dark(#d6127e,#ff5aac);--panel:light-dark(#ffffff,#10252f);--line:light-dark(#d9d6c6,#24404d);--code:light-dark(#f3f1e4,#0a161d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--mag)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero p{max-width:34em;color:var(--ink);margin:18px 0 0}
+.back{display:block;font-size:14px;font-weight:600;margin-bottom:10px;text-decoration:none}
+.tag{display:inline-block;font-size:14px;color:var(--brown);font-weight:600;margin-bottom:14px}
+.iv{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -22px rgba(19,36,46,.45);padding:18px;direction:ltr;font-size:15px}
+.iv h3{font:600 13px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:10px;letter-spacing:0}
+.st{border-inline-start:3px solid var(--line);padding:6px 12px;margin:0 0 4px;white-space:pre;overflow-x:auto;opacity:.35;transition:opacity .5s,border-color .5s}
+.st.on{opacity:1;border-color:var(--brown)}
+.tac{display:inline-block;margin:2px 0 6px 14px;padding:1px 10px;border-radius:999px;background:var(--mag);color:#fff;font-size:13px;opacity:.35;transition:opacity .5s}
+.tac.on{opacity:1}
+.done{color:var(--brown);font-weight:600}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div class="wrap hgrid">
+    <div>
+      <a class="back" href="./">→ العودة إلى صفحة الورشة</a>
+      <span class="tag">ورشة مقدمة إلى Lean 4</span>
+      <h1>سبعة تكتيكات تكفيك لكتابة أول براهينك</h1>
+      <p>كل برهان في وضع التكتيكات هو سلسلة أوامر تحوّل الهدف <code>⊢</code> إلى أهداف أبسط حتى لا يبقى شيء. في كل قسم أدناه: متى تستخدم التكتيك، وأمثلة جاهزة للنسخ، وأين يتعثر المبتدئون.</p>
+    </div>
+    <div class="iv" aria-label="مثال على تحول الهدف خطوة بخطوة">
+      <h3>Lean Infoview</h3>
+      <div class="st on" id="s0">⊢ ∀ (n : Nat), 0 + n = n</div>
+      <span class="tac" id="t1">intro n</span>
+      <div class="st" id="s1">n : Nat
+⊢ 0 + n = n</div>
+      <span class="tac" id="t2">induction n with …</span>
+      <div class="st" id="s2">case zero  ⊢ 0 + 0 = 0
+case succ  ih : 0 + k = k
+           ⊢ 0 + (k + 1) = k + 1</div>
+      <span class="tac" id="t3">rfl · rw [← Nat.add_assoc, ih]</span>
+      <div class="st" id="s3"><span class="done">No goals ✓</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font:600 14px "JetBrains Mono",monospace;padding:8px 12px;border-radius:8px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--mag);color:var(--mag);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc" aria-label="الأقسام"><div class="scroll">
+  <a href="#rfl">rfl</a><a href="#rw">rw</a><a href="#simp">simp</a><a href="#exact-apply">exact · apply</a><a href="#intro">intro</a><a href="#have-let">have · let</a><a href="#cases-induction">cases · induction</a><a href="#summary">الملخّص</a><a href="#exercises">تمارين</a>
+</div></nav>
+
+<style>
+main{max-width:880px;margin:0 auto;padding:0 max(5vw,16px)}
+section.t{padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+section.t h2{font-size:clamp(28px,3.6vw,38px);font-weight:700;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+section.t h2 code{color:var(--mag);font-size:.9em}
+section.t h2 span{font-size:18px;font-weight:600;color:var(--mute)}
+section.t p{margin:14px 0}
+h3.sub{font-size:19px;margin:28px 0 8px;color:var(--brown)}
+.cb{position:relative;margin:12px 0;direction:ltr}
+.cb pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.65;text-align:left}
+.cb button{position:absolute;top:8px;right:8px;font:600 13px "IBM Plex Sans Arabic",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 12px;min-height:34px;cursor:pointer}
+.cb button:focus-visible{outline:2px solid var(--mag)}
+.kw{color:var(--mag);font-weight:600}.cm{color:var(--mute);font-style:italic}
+.note{background:light-dark(#fff4ea,#2a1a10);border-inline-start:4px solid var(--brown);padding:12px 16px;border-radius:6px;margin:18px 0}
+.note b{color:var(--brown)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;direction:ltr;margin:12px 0}
+.ba div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto}
+.ba small{display:block;font:600 12px "IBM Plex Sans Arabic",sans-serif;color:var(--mute);margin-bottom:4px;direction:rtl;text-align:right}
+@media(max-width:600px){.ba{grid-template-columns:1fr}}
+</style>
+<main>
+
+<section class="t" id="rfl">
+  <h2><code>rfl</code><span>المساواة بالتعريف</span></h2>
+  <p>يغلق <code>rfl</code> هدفًا من الشكل <code>a = a</code>، وأيضًا أي هدف <code>a = b</code> يصبح طرفاه شيئًا واحدًا بعد فكّ التعريفات وإجراء الحساب. لا يستخدم أي مبرهنات، بل يحسب فقط.</p>
+  <div class="cb"><pre><code>example : 7 * 6 = 42 := by
+  rfl
+
+example : [1, 2] ++ [3, 4] = [1, 2, 3, 4] := by
+  rfl
+
+def square (n : Nat) : Nat := n * n
+
+-- يفك rfl تعريف square ثم يحسب
+example : square 9 = 81 := by
+  rfl
+
+-- يعمل مع متغير: Nat.add معرّفة بالاستقراء على الوسيط الثاني
+example (n : Nat) : n + 0 = n := by
+  rfl</code></pre></div>
+  <div class="note"><b>انتبه:</b> <code>0 + n = n</code> صحيحة لكن <code>rfl</code> يفشل فيها، لأن الجمع معرّف بالاستقراء على الوسيط الثاني، فلا يستطيع الحاسب تبسيط <code>0 + n</code> و<code>n</code> مجهول. هذه تحتاج استقراء، وتجد برهانها في قسم <a href="#cases-induction">induction</a>.</div>
+  <div class="cb"><pre><code>example (n : Nat) : 0 + n = n := by
+  rfl   -- ✗ يفشل هنا</code></pre></div>
+</section>
+
+<section class="t" id="rw">
+  <h2><code>rw</code><span>استبدل المتساويات</span></h2>
+  <p>إذا كان لديك <code>h : a = b</code> فإن <code>rw [h]</code> يستبدل كل ظهور لـ<code>a</code> في الهدف بـ<code>b</code>، ثم يجرّب <code>rfl</code> تلقائيًا. يمكن إعطاؤه عدة مساواة بالترتيب، أو قلب الاتجاه بـ<code>←</code>، أو تطبيقه على فرضية بـ<code>at</code>.</p>
+  <div class="ba"><div><small>قبل rw [h₁]</small>h₁ : a = b
+h₂ : b = c
+⊢ a = c</div><div><small>بعد rw [h₁]</small>h₁ : a = b
+h₂ : b = c
+⊢ b = c</div></div>
+  <div class="cb"><pre><code>example (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c := by
+  rw [h₁, h₂]
+
+-- إعادة الكتابة بمبرهنة من المكتبة
+example (a b : Nat) : a + b = b + a := by
+  rw [Nat.add_comm]
+
+-- السهم ← يعكس الاتجاه: يستبدل y بـ x
+example (x y : Nat) (h : x = y) : y + 1 = x + 1 := by
+  rw [← h]
+
+-- at تعيد الكتابة داخل فرضية بدل الهدف
+example (x y : Nat) (h₁ : x = 2) (h₂ : x + y = 5) : 2 + y = 5 := by
+  rw [h₁] at h₂
+  exact h₂</code></pre></div>
+  <div class="note"><b>انتبه:</b> <code>rw</code> يبحث عن الطرف الأيسر حرفيًا (بعد توحيد المتغيرات). إذا قال لك <em>did not find instance of the pattern</em> فالتعبير غير موجود بالشكل نفسه في الهدف، وربما تحتاج <code>←</code> أو مبرهنة أخرى.</div>
+</section>
+
+<section class="t" id="simp">
+  <h2><code>simp</code><span>التبسيط الآلي</span></h2>
+  <p><code>simp</code> يعيد الكتابة مرارًا بمئات المبرهنات المعلَّمة <code>@[simp]</code> في المكتبة، مثل <code>n + 0 = n</code> و<code>xs ++ [] = xs</code> و<code>p ∧ True ↔ p</code>، حتى يصل إلى شكل مبسَّط أو يغلق الهدف. أضف فرضياتك أو تعريفاتك داخل الأقواس.</p>
+  <div class="cb"><pre><code>example (n : Nat) : n + 0 = n := by
+  simp
+
+example (xs : List Nat) : (xs ++ []).length = xs.length := by
+  simp
+
+-- simp مع فرضية: يستعمل h لإعادة الكتابة
+example (a b : Nat) (h : a = b) : a + 0 = b := by
+  simp [h]
+
+-- يبسّط المنطق أيضًا: q ∨ True يصبح True
+example (p q : Prop) (hp : p) : p ∧ (q ∨ True) := by
+  simp [hp]
+
+-- simp at h يبسّط فرضية
+example (n : Nat) (h : n + 0 = 3) : n = 3 := by
+  simp at h
+  exact h</code></pre></div>
+  <div class="note"><b>نصيحة:</b> <code>simp</code> مريح لكنه يخفي ما حدث. في البراهين النهائية يفضّل كثيرون <code>simp only [...]</code> بقائمة محددة، وتكتب <code>simp?</code> ليقترح عليك Lean تلك القائمة.</div>
+</section>
+
+<section class="t" id="exact-apply">
+  <h2><code>exact</code> · <code>apply</code><span>أعطِ البرهان، أو ارجع للخلف</span></h2>
+  <p><code>exact e</code> يغلق الهدف إذا كان نوع <code>e</code> هو الهدف تمامًا. أما <code>apply f</code> فيستعمل <code>f : A → B</code> عندما يكون الهدف <code>B</code>: يطابق النتيجة ويترك لك الفرضيات الناقصة (<code>A</code>) أهدافًا جديدة. هذا هو الاستدلال العكسي.</p>
+  <div class="ba"><div><small>قبل apply hpq</small>hpq : p → q
+hp : p
+⊢ q</div><div><small>بعد apply hpq</small>hpq : p → q
+hp : p
+⊢ p</div></div>
+  <div class="cb"><pre><code>example (p q : Prop) (hpq : p → q) (hp : p) : q := by
+  apply hpq
+  exact hp
+
+-- أو مباشرة: تطبيق الدالة على البرهان
+example (p q : Prop) (hpq : p → q) (hp : p) : q := by
+  exact hpq hp
+
+-- ⟨_, _⟩ يبني برهان ∧ دفعة واحدة
+example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+  exact ⟨hp, hq⟩
+
+-- apply And.intro يترك هدفين، والنقطة · تركّز على كل واحد
+example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+  apply And.intro
+  · exact hp
+  · exact hq
+
+-- مع مبرهنة من المكتبة: n ≤ m → n ≤ m + 1
+example (a b : Nat) (h : a ≤ b) : a ≤ b + 1 := by
+  apply Nat.le_succ_of_le
+  exact h</code></pre></div>
+</section>
+
+<section class="t" id="intro">
+  <h2><code>intro</code><span>أدخل الفرضيات والمتغيرات</span></h2>
+  <p>إذا كان الهدف <code>p → q</code> فإن <code>intro h</code> يضع <code>h : p</code> في السياق ويصبح الهدف <code>q</code>. ومع <code>∀ x, P x</code> يقدّم متغيرًا عشوائيًا <code>x</code>. هذا بالضبط ما تفعله على الورق عندما تكتب: «ليكن <code>x</code>… ولنفترض أن…».</p>
+  <div class="ba"><div><small>قبل intro hp hq</small>⊢ p → q → p ∧ q</div><div><small>بعد intro hp hq</small>hp : p
+hq : q
+⊢ p ∧ q</div></div>
+  <div class="cb"><pre><code>example (p : Prop) : p → p := by
+  intro hp
+  exact hp
+
+example : ∀ n : Nat, n + 0 = n := by
+  intro n
+  rfl
+
+-- عدة أسماء دفعة واحدة
+example (p q : Prop) : p → q → p ∧ q := by
+  intro hp hq
+  exact ⟨hp, hq⟩
+
+-- تفكيك الفرضية أثناء إدخالها
+example (p q : Prop) : p ∧ q → q ∧ p := by
+  intro ⟨hp, hq⟩
+  exact ⟨hq, hp⟩</code></pre></div>
+  <div class="note"><b>تذكّر:</b> النفي <code>¬p</code> معرَّف على أنه <code>p → False</code>، لذا فإن <code>intro h</code> يعمل على هدف من الشكل <code>¬p</code> أيضًا.</div>
+</section>
+
+<section class="t" id="have-let">
+  <h2><code>have</code> · <code>let</code><span>نتائج وسيطة داخل البرهان</span></h2>
+  <p><code>have h : A := …</code> يبرهن لمحة وسطى ويضيفها إلى السياق، كما تكتب «أولًا نثبت أن…» قبل الخطوة الرئيسية. أما <code>let x := v</code> فيعرّف قيمة يبقى تعريفها مرئيًا، فيستطيع <code>rfl</code> فكّه لاحقًا. بعد <code>have</code> يُنسى البرهان ويبقى النوع فقط.</p>
+  <div class="cb"><pre><code>example (p q r : Prop) (hpq : p → q) (hqr : q → r) (hp : p) : r := by
+  have hq : q := hpq hp
+  exact hqr hq
+
+-- يمكن برهان الـ have نفسه بتكتيكات
+example (a b : Nat) (h : a = b) : b + 0 = a := by
+  have h' : b = a := by
+    rw [h]
+  simp [h']
+
+-- let: القيمة 5 تبقى معروفة، فينجح rfl في 5 + 5 = 10
+example : ∃ n : Nat, n + n = 10 := by
+  let k := 5
+  exact ⟨k, rfl⟩</code></pre></div>
+  <div class="note"><b>الفرق في سطر:</b> لو كتبت <code>have k : Nat := 5</code> بدل <code>let</code> في المثال الأخير لفشل <code>rfl</code>، لأن <code>have</code> يحفظ أن <code>k</code> عدد طبيعي فقط وينسى أنه 5.</div>
+</section>
+
+<section class="t" id="cases-induction">
+  <h2><code>cases</code> · <code>induction</code><span>تحليل الحالات والاستقراء</span></h2>
+  <p><code>cases h</code> يفكك فرضية حسب طرق بنائها: <code>p ∨ q</code> له حالتان (<code>inl</code> و<code>inr</code>)، و<code>p ∧ q</code> حالة واحدة فيها البرهانان، وعدد طبيعي إما <code>zero</code> أو <code>succ k</code>. أما <code>induction n</code> فهو مثل <code>cases</code> مع فرضية استقراء <code>ih</code> في الخطوة.</p>
+  <h3 class="sub">cases</h3>
+  <div class="cb"><pre><code>example (p q : Prop) (h : p ∨ q) : q ∨ p := by
+  cases h with
+  | inl hp => exact Or.inr hp
+  | inr hq => exact Or.inl hq
+
+example (p q : Prop) (h : p ∧ q) : q := by
+  cases h with
+  | intro hp hq => exact hq
+
+example (n : Nat) : n = 0 ∨ n ≠ 0 := by
+  cases n with
+  | zero => exact Or.inl rfl
+  | succ k => exact Or.inr (Nat.succ_ne_zero k)</code></pre></div>
+  <h3 class="sub">induction</h3>
+  <div class="ba"><div><small>حالة succ</small>k : Nat
+ih : 0 + k = k
+⊢ 0 + (k + 1) = k + 1</div><div><small>بعد rw [← Nat.add_assoc, ih]</small>No goals ✓</div></div>
+  <div class="cb"><pre><code>-- البرهان الذي فشل فيه rfl في القسم الأول
+theorem zero_add' (n : Nat) : 0 + n = n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => rw [← Nat.add_assoc, ih]
+
+def twice : Nat → Nat
+  | 0 => 0
+  | n + 1 => twice n + 2
+
+theorem twice_eq (n : Nat) : twice n = 2 * n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    rw [twice, ih]
+    -- الهدف الآن: 2 * k + 2 = 2 * (k + 1)
+    omega</code></pre></div>
+  <div class="note"><b>عن omega:</b> تكتيك مدمج يحسم تلقائيًا المساواة والمتباينات الخطية في <code>Nat</code> و<code>Int</code>. استعمله لإغلاق الحساب بعد أن تنهي الفكرة الرياضية بنفسك.</div>
+</section>
+
+<style>
+#summary h2,#exercises h2{font-size:clamp(28px,3.6vw,38px)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15.5px}
+th{text-align:start;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td:first-child{font-family:"JetBrains Mono",monospace;color:var(--mag);white-space:nowrap}
+td code{direction:ltr;unicode-bidi:isolate}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-family:"IBM Plex Sans Arabic",sans-serif}.stack td:empty{display:none}}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+<section class="t" id="summary">
+  <h2>متى أستخدم أي تكتيك؟</h2>
+  <table class="stack">
+    <thead><tr><th>التكتيك</th><th>شكل الهدف أو الموقف</th><th>ما يفعله</th></tr></thead>
+    <tbody>
+      <tr><td>rfl</td><td>طرفا المساواة متطابقان بعد الحساب</td><td>يغلق الهدف</td></tr>
+      <tr><td>rw [h]</td><td>عندك <code>h : a = b</code> و<code>a</code> يظهر في الهدف</td><td>يستبدل <code>a</code> بـ<code>b</code></td></tr>
+      <tr><td>simp</td><td>الهدف يتبسط بقواعد معروفة</td><td>يبسّط وقد يغلق الهدف</td></tr>
+      <tr><td>exact e</td><td>لديك برهان جاهز للهدف تمامًا</td><td>يغلق الهدف</td></tr>
+      <tr><td>apply f</td><td>نتيجة <code>f</code> تطابق الهدف</td><td>يترك فرضيات <code>f</code> أهدافًا</td></tr>
+      <tr><td>intro h</td><td><code>p → q</code> أو <code>∀ x, …</code></td><td>يدخل الفرضية أو المتغير</td></tr>
+      <tr><td>have h : A</td><td>تحتاج لمحة وسطى</td><td>يضيف <code>h</code> إلى السياق</td></tr>
+      <tr><td>let x := v</td><td>تحتاج قيمة يبقى تعريفها مرئيًا</td><td>يضيف <code>x := v</code></td></tr>
+      <tr><td>cases h</td><td><code>∨</code> أو <code>∧</code> أو <code>∃</code> أو عدد طبيعي</td><td>هدف لكل حالة</td></tr>
+      <tr><td>induction n</td><td>عبارة عن كل <code>n : Nat</code> أو كل قائمة</td><td>حالة أساس وخطوة مع <code>ih</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="t" id="exercises">
+  <h2>تمارين للورشة</h2>
+  <p>استبدل <code>sorry</code> ببرهان. الحلول مخفية تحت كل تمرين.</p>
+  <div class="cb"><pre><code>example (p q r : Prop) : (p → q) → (q → r) → p → r := by
+  sorry</code></pre></div>
+  <details><summary>الحل</summary><div class="cb"><pre><code>example (p q r : Prop) : (p → q) → (q → r) → p → r := by
+  intro hpq hqr hp
+  exact hqr (hpq hp)</code></pre></div></details>
+  <div class="cb"><pre><code>example (a b c : Nat) (h₁ : a = b + 1) (h₂ : b = c) : a = c + 1 := by
+  sorry</code></pre></div>
+  <details><summary>الحل</summary><div class="cb"><pre><code>example (a b c : Nat) (h₁ : a = b + 1) (h₂ : b = c) : a = c + 1 := by
+  rw [h₁, h₂]</code></pre></div></details>
+  <div class="cb"><pre><code>example (p q : Prop) (h : p ∨ q) (hnp : ¬p) : q := by
+  sorry</code></pre></div>
+  <details><summary>الحل</summary><div class="cb"><pre><code>example (p q : Prop) (h : p ∨ q) (hnp : ¬p) : q := by
+  cases h with
+  | inl hp => exact absurd hp hnp
+  | inr hq => exact hq</code></pre></div></details>
+</section>
+</main>
+
+<style>
+footer{background:var(--sea);margin-top:24px}
+footer h2{font-size:22px;margin-bottom:10px}
+footer ul{margin:0;padding-inline-start:20px}
+footer li{margin:6px 0}
+footer p{color:var(--mute);font-size:14px;margin:14px 0 0}
+</style>
+<footer class="band">
+  <div class="wrap" style="max-width:880px">
+    <h2>المصادر وقراءة إضافية</h2>
+    <ul>
+      <li>ترتيب التكتيكات في هذه الصفحة مأخوذ من قسم التكتيكات الأساسية في <a href="https://lean4.dev/tactics/core/rfl">lean4.dev/tactics</a>، والأمثلة والشروح هنا مكتوبة من جديد لهذه الورشة.</li>
+      <li><a href="https://lean-lang.org/theorem_proving_in_lean4/">Theorem Proving in Lean 4</a>: المرجع الرسمي، وفيه فصل كامل عن التكتيكات.</li>
+      <li><a href="https://lean-lang.org/doc/reference/latest/">Lean Language Reference</a>: الوصف الدقيق لكل تكتيك.</li>
+    </ul>
+    <p>الأمثلة مكتوبة لـ Lean 4 الأساسي، ولا تحتاج Mathlib.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const KW = /\b(example|theorem|def|by|with|fun|let|have|at|sorry)\b/g;
+  for (const c of document.querySelectorAll('.cb pre code')) {
+    const raw = c.textContent;
+    c.dataset.raw = raw;
+    c.innerHTML = raw.split('\n').map(line => {
+      const i = line.indexOf('--');
+      const code = i < 0 ? line : line.slice(0, i);
+      const com = i < 0 ? '' : line.slice(i);
+      return esc(code).replace(KW, '<span class="kw">$1</span>') + (com ? '<span class="cm">' + esc(com) + '</span>' : '');
+    }).join('\n');
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = 'نسخ';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(raw); b.textContent = 'تم النسخ'; }
+      catch (e) { b.textContent = 'تعذّر النسخ'; }
+      setTimeout(() => { b.textContent = 'نسخ'; }, 1600);
+    });
+    c.parentElement.parentElement.appendChild(b);
+  }
+  const ids = ['s0','t1','s1','t2','s2','t3','s3'];
+  const els = ids.map(id => document.getElementById(id));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { els.forEach(e => e.classList.add('on')); }
+  else {
+    let step = 0;
+    const tick = () => {
+      step = (step + 1) % (ids.length + 2);
+      els.forEach((e, i) => e.classList.toggle('on', i <= step));
+    };
+    setInterval(tick, 1200);
+  }
+}
+</script>
+</body>
+</html>
